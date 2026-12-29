@@ -1,6 +1,12 @@
 
 test {
     useJUnitPlatform()
+    // ITextIsOptionalForAConsumerTest reads the POM a consumer gets (#54)
+    def pom = tasks.named('generatePomFileForMavenJavaPublication')
+    dependsOn pom
+    def pomFile = layout.buildDirectory.file('publications/mavenJava/pom-default.xml')
+    inputs.file(pomFile).withPropertyName('publishedPom').withPathSensitivity(PathSensitivity.NONE)
+    systemProperty 'published.pom', pomFile.get().asFile.path
 }
 
 jacocoTestReport {
