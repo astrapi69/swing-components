@@ -39,9 +39,16 @@ public class ConsolePanel extends JPanel
 {
 	private static final long serialVersionUID = 1L;
 
+	/** The scroll pane around the text area. */
 	final JScrollPane jScrollPane;
+
+	/** The text area the output is printed to. */
 	final JTextArea textArea;
 
+	/**
+	 * Instantiates a new {@link ConsolePanel}. From then on {@link System#out} and
+	 * {@link System#err} print to its text area
+	 */
 	public ConsolePanel()
 	{
 		super(new BorderLayout());

@@ -51,11 +51,25 @@ public abstract class AbstractComponentOutputStream<T extends JComponent> extend
 	private final byte[] oneByte;
 	private Appender appender;
 
+	/**
+	 * Instantiates a new {@link AbstractComponentOutputStream} that keeps at most 100 lines
+	 *
+	 * @param component
+	 *            the component to write to
+	 */
 	public AbstractComponentOutputStream(T component)
 	{
 		this(component, 100);
 	}
 
+	/**
+	 * Instantiates a new {@link AbstractComponentOutputStream}
+	 *
+	 * @param component
+	 *            the component to write to
+	 * @param maxLines
+	 *            the maximum number of lines to keep, at least 1
+	 */
 	public AbstractComponentOutputStream(T component, int maxLines)
 	{
 		if (maxLines < 1)
@@ -67,6 +81,14 @@ public abstract class AbstractComponentOutputStream<T extends JComponent> extend
 		appender = new Appender(component, maxLines);
 	}
 
+	/**
+	 * Appends the given text
+	 *
+	 * @param swingComponent
+	 *            the swing component
+	 * @param text
+	 *            the text to append
+	 */
 	protected abstract void append(JComponent swingComponent, String text);
 
 	private String bytesToString(byte[] ba, int str, int len)
@@ -117,6 +139,18 @@ public abstract class AbstractComponentOutputStream<T extends JComponent> extend
 	{
 	}
 
+	/**
+	 * Replaces the text between the given positions
+	 *
+	 * @param swingComponent
+	 *            the swing component
+	 * @param text
+	 *            the new text
+	 * @param start
+	 *            the start position, inclusive
+	 * @param end
+	 *            the end position, exclusive
+	 */
 	protected abstract void replaceRange(JComponent swingComponent, String text, int start,
 		int end);
 

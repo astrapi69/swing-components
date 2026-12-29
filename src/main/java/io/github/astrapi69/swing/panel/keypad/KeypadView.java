@@ -26,11 +26,21 @@ package io.github.astrapi69.swing.panel.keypad;
 
 import io.github.astrapi69.mvc.view.AbstractGenericView;
 
+/**
+ * The class {@link KeypadView} shows a {@link KeyPadPanel} and passes every pressed button on to
+ * its controller
+ */
 public class KeypadView extends AbstractGenericView<KeypadController, KeyPadPanel>
 {
 
 	KeyPadPanel keyPadPanel = null;
 
+	/**
+	 * Instantiates a new {@link KeypadView} and sets it as the view of the given controller
+	 *
+	 * @param controller
+	 *            the controller
+	 */
 	public KeypadView(final KeypadController controller)
 	{
 		super(controller);
@@ -38,6 +48,11 @@ public class KeypadView extends AbstractGenericView<KeypadController, KeyPadPane
 		initialize();
 	}
 
+	/**
+	 * Gets the controller of this view
+	 *
+	 * @return the controller of this view
+	 */
 	public KeypadController getKeypadController()
 	{
 		return getController();

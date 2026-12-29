@@ -36,6 +36,9 @@ import lombok.Getter;
 
 /**
  * The class {@link FieldPanel} for create a new field.
+ *
+ * @param <T>
+ *            the generic type of the types to choose from
  */
 public abstract class FieldPanel<T> extends BasePanel<T>
 {
@@ -44,19 +47,35 @@ public abstract class FieldPanel<T> extends BasePanel<T>
 	private static final long serialVersionUID = 1L;
 
 
-	/** The {@link JComboBox} type. */
+	/**
+	 * The combo box with the types to choose from
+	 *
+	 * @return the combo box with the types to choose from
+	 */
 	@Getter
 	private JComboBox<T> dropDownType;
 
-	/** The {@link JLabel} field name. */
+	/**
+	 * The label of the text field for the name
+	 *
+	 * @return the label of the text field for the name
+	 */
 	@Getter
 	private JLabel lblFieldName;
 
-	/** The {@link JLabel} type. */
+	/**
+	 * The label of the combo box
+	 *
+	 * @return the label of the combo box
+	 */
 	@Getter
 	private JLabel lblType;
 
-	/** The {@link JTextField} field name. */
+	/**
+	 * The text field for the name
+	 *
+	 * @return the text field for the name
+	 */
 	@Getter
 	private JTextField txtFieldName;
 
@@ -68,6 +87,11 @@ public abstract class FieldPanel<T> extends BasePanel<T>
 	{
 	}
 
+	/**
+	 * Factory method that creates the model of the combo box with the types to choose from
+	 *
+	 * @return the new {@link DefaultComboBoxModel}
+	 */
 	protected abstract DefaultComboBoxModel<T> newTypeModel();
 
 	@Override
