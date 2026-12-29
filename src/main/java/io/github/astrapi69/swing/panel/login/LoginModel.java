@@ -26,13 +26,21 @@ package io.github.astrapi69.swing.panel.login;
 
 import io.github.astrapi69.model.GenericModel;
 
+/**
+ * The class {@link LoginModel} is the model of the login
+ */
 public class LoginModel extends GenericModel<LoginModelBean>
 {
 
-	/**
-	 *
-	 */
+	/** The serialVersionUID. */
 	private static final long serialVersionUID = -7923815348599190631L;
+
+	/**
+	 * Instantiates a new {@link LoginModel}
+	 */
+	public LoginModel()
+	{
+	}
 
 
 }

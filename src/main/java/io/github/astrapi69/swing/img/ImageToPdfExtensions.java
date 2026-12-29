@@ -54,6 +54,13 @@ public class ImageToPdfExtensions
 {
 
 	/**
+	 * Instantiates a new {@link ImageToPdfExtensions}
+	 */
+	public ImageToPdfExtensions()
+	{
+	}
+
+	/**
 	 * Creates from the given Collection of images an pdf file, with one page for every image that
 	 * is as large as the image.
 	 *

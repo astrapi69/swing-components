@@ -41,7 +41,19 @@ import io.github.astrapi69.swing.model.layout.GridBagLayoutModel;
 public final class LayoutExtensions
 {
 
+	/**
+	 * Instantiates a new {@link LayoutExtensions}
+	 */
+	public LayoutExtensions()
+	{
+	}
 
+	/**
+	 * Adds the component of the given model to its parent with the constraints of the model
+	 *
+	 * @param layoutModel
+	 *            the model with the component, its parent and the constraints
+	 */
 	public static void add(final GridBagLayoutModel layoutModel)
 	{
 		final GridBagConstraints gbc = layoutModel.getGridBagConstraints();

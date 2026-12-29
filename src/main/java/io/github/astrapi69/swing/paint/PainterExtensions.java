@@ -42,6 +42,13 @@ public class PainterExtensions
 {
 
 	/**
+	 * Instantiates a new {@link PainterExtensions}
+	 */
+	public PainterExtensions()
+	{
+	}
+
+	/**
 	 * Gets a CompoundPainter object.
 	 *
 	 * @param matte

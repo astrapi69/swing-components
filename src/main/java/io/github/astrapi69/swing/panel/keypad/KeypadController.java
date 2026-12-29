@@ -28,21 +28,38 @@ import java.awt.event.ActionEvent;
 
 import io.github.astrapi69.mvc.controller.AbstractGenericController;
 
+/**
+ * The class {@link KeypadController} appends the digit of a pressed button to the display of the
+ * keypad
+ */
 public class KeypadController extends AbstractGenericController<KeypadModel<?>, KeypadView>
 {
 
 	KeyPadPanel keyPadPanel = null;
 
+	/**
+	 * Instantiates a new {@link KeypadController}
+	 */
 	public KeypadController()
 	{
 		super();
 	}
 
+	/**
+	 * Gets the panel of the view
+	 *
+	 * @return the panel of the view
+	 */
 	public KeyPadPanel getKeyPadPanel()
 	{
 		return getKeypadView().getComponent();
 	}
 
+	/**
+	 * Gets the view of this controller
+	 *
+	 * @return the view of this controller
+	 */
 	public KeypadView getKeypadView()
 	{
 		return getView();

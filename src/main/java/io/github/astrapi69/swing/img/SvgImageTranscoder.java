@@ -36,8 +36,18 @@ import lombok.Getter;
  */
 public class SvgImageTranscoder extends ImageTranscoder
 {
+
+	/**
+	 * Instantiates a new {@link SvgImageTranscoder}
+	 */
+	public SvgImageTranscoder()
+	{
+	}
+
 	/**
 	 * The {@link BufferedImage} object
+	 *
+	 * @return the image created last, or null if none was created yet
 	 */
 	@Getter
 	private BufferedImage image;

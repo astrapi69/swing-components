@@ -27,16 +27,33 @@ package io.github.astrapi69.swing.panel.output;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 
+/**
+ * The class {@link JLabelOutputStream} writes to a {@link JLabel}
+ */
 public class JLabelOutputStream extends AbstractComponentOutputStream<JLabel>
 {
 
 	private final StringBuilder sb = new StringBuilder();
 
+	/**
+	 * Instantiates a new {@link JLabelOutputStream} that keeps at most 100 lines
+	 *
+	 * @param component
+	 *            the label to write to
+	 */
 	public JLabelOutputStream(JLabel component)
 	{
 		super(component);
 	}
 
+	/**
+	 * Instantiates a new {@link JLabelOutputStream}
+	 *
+	 * @param component
+	 *            the label to write to
+	 * @param maxLines
+	 *            the maximum number of lines to keep, at least 1
+	 */
 	public JLabelOutputStream(JLabel component, int maxLines)
 	{
 		super(component, maxLines);
@@ -49,6 +66,12 @@ public class JLabelOutputStream extends AbstractComponentOutputStream<JLabel>
 		redrawTextOf(swingComponent);
 	}
 
+	/**
+	 * Sets the whole text written so far to the given component
+	 *
+	 * @param swingComponent
+	 *            the label
+	 */
 	protected void redrawTextOf(JComponent swingComponent)
 	{
 		((JLabel)swingComponent).setText(sb.toString());

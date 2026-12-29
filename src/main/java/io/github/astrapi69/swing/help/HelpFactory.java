@@ -46,6 +46,13 @@ public class HelpFactory
 {
 
 	/**
+	 * Instantiates a new {@link HelpFactory}
+	 */
+	public HelpFactory()
+	{
+	}
+
+	/**
 	 * Factory method for create a <code>HelpSet</code> object
 	 *
 	 * @param directory

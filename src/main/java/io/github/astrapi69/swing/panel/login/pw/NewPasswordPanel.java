@@ -43,19 +43,70 @@ public class NewPasswordPanel extends BasePanel<ChangePasswordModelBean>
 
 
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * The label of the password field
+	 *
+	 * @return the label of the password field
+	 */
 	private JLabel lblPassword;
+
+	/**
+	 * The label of the field for the repeated password
+	 *
+	 * @return the label of the field for the repeated password
+	 */
 	private JLabel lblRepeatPassword;
+
+	/**
+	 * The label with the header of this panel
+	 *
+	 * @return the label with the header of this panel
+	 */
 	private JLabel lblSetPwHeader;
+
+	/**
+	 * The label of the username field
+	 *
+	 * @return the label of the username field
+	 */
 	private JLabel lblUsername;
+
+	/**
+	 * The password field
+	 *
+	 * @return the password field
+	 */
 	private JPasswordField txtPassword;
+
+	/**
+	 * The field for the repeated password
+	 *
+	 * @return the field for the repeated password
+	 */
 	private JPasswordField txtRepeatPassword;
+
+	/**
+	 * The username field
+	 *
+	 * @return the username field
+	 */
 	private JTextField txtUsername;
 
+	/**
+	 * Instantiates a new {@link NewPasswordPanel} with an empty {@link ChangePasswordModelBean}
+	 */
 	public NewPasswordPanel()
 	{
 		this(BaseModel.of(ChangePasswordModelBean.builder().build()));
 	}
 
+	/**
+	 * Instantiates a new {@link NewPasswordPanel} with the given model
+	 *
+	 * @param model
+	 *            the model
+	 */
 	public NewPasswordPanel(final IModel<ChangePasswordModelBean> model)
 	{
 		super(model);

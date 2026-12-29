@@ -46,6 +46,12 @@ import lombok.extern.java.Log;
 public class ResizeImageExtensions
 {
 
+	/**
+	 * Instantiates a new {@link ResizeImageExtensions}
+	 */
+	public ResizeImageExtensions()
+	{
+	}
 
 	/**
 	 * Resize the given BufferedImage and returns the resized BufferedImage.

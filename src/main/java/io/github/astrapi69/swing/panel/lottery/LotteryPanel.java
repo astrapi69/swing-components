@@ -38,16 +38,29 @@ import io.github.astrapi69.model.BaseModel;
 import io.github.astrapi69.model.api.IModel;
 import io.github.astrapi69.swing.base.BasePanel;
 
+/**
+ * The class {@link LotteryPanel} shows a {@link LotteryBox} as check boxes and keeps the selected
+ * numbers in its model; once the maximum is selected, the other check boxes are disabled
+ */
 public class LotteryPanel extends BasePanel<LotteryBox> implements ActionListener
 {
-
+	/** The check box of each number. */
 	LinkedHashMap<Integer, JCheckBox> lotteryBoxes;
 
+	/**
+	 * Instantiates a new {@link LotteryPanel} with a {@link LotteryBox} without selected numbers
+	 */
 	public LotteryPanel()
 	{
 		this(BaseModel.of(LotteryBox.builder().selectedNumbers(new LinkedHashSet<>()).build()));
 	}
 
+	/**
+	 * Instantiates a new {@link LotteryPanel} with the given model
+	 *
+	 * @param model
+	 *            the model
+	 */
 	public LotteryPanel(final IModel<LotteryBox> model)
 	{
 		super(model);

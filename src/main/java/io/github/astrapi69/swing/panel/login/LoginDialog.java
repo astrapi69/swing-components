@@ -30,15 +30,28 @@ import java.awt.Window;
 
 import javax.swing.JDialog;
 
+/**
+ * The class {@link LoginDialog} shows a {@link LoginPanel} in a dialog of a third of the screen
+ */
 public class LoginDialog extends JDialog
 {
 
-	/**
-	 * 
-	 */
+	/** The serialVersionUID. */
 	private static final long serialVersionUID = -5068861094604228659L;
+
+	/** The view with the login panel. */
 	private final LoginView loginView;
 
+	/**
+	 * Instantiates a new {@link LoginDialog}
+	 *
+	 * @param owner
+	 *            the owner of the dialog
+	 * @param title
+	 *            the title of the dialog
+	 * @param modalityType
+	 *            the modality type of the dialog
+	 */
 	public LoginDialog(final Window owner, final String title, final ModalityType modalityType)
 	{
 		super(owner, title, modalityType);

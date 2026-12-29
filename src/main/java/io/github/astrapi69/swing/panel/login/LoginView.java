@@ -26,11 +26,21 @@ package io.github.astrapi69.swing.panel.login;
 
 import io.github.astrapi69.mvc.view.AbstractGenericView;
 
+/**
+ * The class {@link LoginView} shows a {@link LoginPanel} and passes its two buttons on to its
+ * controller
+ */
 public class LoginView extends AbstractGenericView<LoginController, LoginPanel>
 {
 
 	private LoginPanel loginPanel;
 
+	/**
+	 * Instantiates a new {@link LoginView} and sets it as the view of the given controller
+	 *
+	 * @param controller
+	 *            the controller
+	 */
 	public LoginView(final LoginController controller)
 	{
 		super(controller);

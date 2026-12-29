@@ -51,40 +51,88 @@ public class NetworkSettingsPanel extends BasePanel<NetworkSettingsModelBean>
 	 */
 	private static final long serialVersionUID = 1185900387188091319L;
 
-	/** The ButtonGroup proxy settings. */
+	/**
+	 * The button group of the three radio buttons
+	 *
+	 * @return the button group of the three radio buttons
+	 */
 	private ButtonGroup btngrpProxySettings;
 
-	/** The CheckBox socks proxy. */
+	/**
+	 * The check box whether the proxy is a SOCKS proxy
+	 *
+	 * @return the check box whether the proxy is a SOCKS proxy
+	 */
 	private JCheckBox chckbxSocksProxy;
 
-	/** The Label host or ipaddress. */
+	/**
+	 * The label of the field for the host or the ip address
+	 *
+	 * @return the label of the field for the host or the ip address
+	 */
 	private JLabel lblHostOrIpaddress;
 
-	/** The Label port. */
+	/**
+	 * The label of the field for the port
+	 *
+	 * @return the label of the field for the port
+	 */
 	private JLabel lblPort;
 
-	/** The LayeredPane for the host or ipaddress. */
+	/**
+	 * The pane for the manual proxy configuration
+	 *
+	 * @return the pane for the manual proxy configuration
+	 */
 	private JLayeredPane lpHostOrIpaddress;
 
-	/** The LayeredPane for no proxy. */
+	/**
+	 * The pane for the connection without a proxy
+	 *
+	 * @return the pane for the connection without a proxy
+	 */
 	private JLayeredPane lpNoProxy;
 
-	/** The LayeredPane for use system settings. */
+	/**
+	 * The pane for the proxy settings of the system
+	 *
+	 * @return the pane for the proxy settings of the system
+	 */
 	private JLayeredPane lpUseSystemSettings;
 
-	/** The RadioButton manual proxy configuration. */
+	/**
+	 * The radio button for the manual proxy configuration
+	 *
+	 * @return the radio button for the manual proxy configuration
+	 */
 	private JRadioButton rdbtnManualProxyConfiguration;
 
-	/** The RadioButton no proxy. */
+	/**
+	 * The radio button for the connection without a proxy
+	 *
+	 * @return the radio button for the connection without a proxy
+	 */
 	private JRadioButton rdbtnNoProxy;
 
-	/** The RadioButton use system settings. */
+	/**
+	 * The radio button for the proxy settings of the system
+	 *
+	 * @return the radio button for the proxy settings of the system
+	 */
 	private JRadioButton rdbtnUseSystemSettings;
 
-	/** The TextField host or ipaddress. */
+	/**
+	 * The field for the host or the ip address
+	 *
+	 * @return the field for the host or the ip address
+	 */
 	private JTextField txtHostOrIpaddress;
 
-	/** The TextField port. */
+	/**
+	 * The field for the port
+	 *
+	 * @return the field for the port
+	 */
 	private JTextField txtPort;
 
 	/**
@@ -96,6 +144,12 @@ public class NetworkSettingsPanel extends BasePanel<NetworkSettingsModelBean>
 	}
 
 
+	/**
+	 * Instantiates a new {@link NetworkSettingsPanel} with the given model
+	 *
+	 * @param model
+	 *            the model
+	 */
 	public NetworkSettingsPanel(final IModel<NetworkSettingsModelBean> model)
 	{
 		super(model);
