@@ -24,6 +24,18 @@ group = "$groupPackage" as Object
 version = "$projectVersion" as Object
 description = "$rootProject.name"
 
+java {
+    sourceCompatibility = "$projectSourceCompatibility" as Object
+    toolchain {
+        languageVersion = JavaLanguageVersion.of("$projectSourceCompatibility")
+    }
+    // what only some consumers need: 'pdf' brings iText for ImageToPdfExtensions (#54). It stands before the
+    // dependencies, since they use its configurations
+    registerFeature('pdf') {
+        usingSourceSet(sourceSets.main)
+    }
+}
+
 // import gradle files
 apply from: "gradle/dependencies.gradle"
 apply from: "gradle/formatting.gradle"
@@ -33,13 +45,6 @@ apply from: "gradle/repositories.gradle"
 apply from: "gradle/tagging.gradle"
 apply from: "gradle/testing.gradle"
 apply from: "gradle/version-catalog-update.gradle"
-
-java {
-    sourceCompatibility = "$projectSourceCompatibility" as Object
-    toolchain {
-        languageVersion = JavaLanguageVersion.of("$projectSourceCompatibility")
-    }
-}
 
 tasks.withType(JavaCompile).configureEach { javaCompiler ->
     options.encoding = "UTF-8"

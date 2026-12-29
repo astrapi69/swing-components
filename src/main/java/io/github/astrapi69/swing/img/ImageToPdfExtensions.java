@@ -44,7 +44,10 @@ import com.itextpdf.text.pdf.PdfWriter;
 import lombok.extern.java.Log;
 
 /**
- * The class {@link ImageToPdfExtensions}
+ * The class {@link ImageToPdfExtensions} writes images and tables with iText 5, which this library
+ * does not bring: a caller asks for its Gradle feature <code>pdf</code> or declares
+ * <code>com.itextpdf:itextpdf</code>, and accepts the license of iText, the AGPL-3 or a commercial
+ * one, with it
  */
 @Log
 public class ImageToPdfExtensions

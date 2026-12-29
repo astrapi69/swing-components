@@ -9,7 +9,6 @@ dependencies {
     implementation libs.imgscalr.lib
     implementation libs.batik.transcoder
     implementation libs.batik.codec
-    implementation libs.itextpdf
     implementation libs.miglayout.swing
     implementation libs.commons.lang3
     implementation libs.silly.collection
@@ -24,6 +23,11 @@ dependencies {
     implementation libs.swing.renderer
     implementation libs.component.model
     implementation libs.swing.model.components
+
+    // iText 5 is under the AGPL-3 and only ImageToPdfExtensions needs it, so it belongs to the feature pdf,
+    // which a consumer asks for (#54); the feature is registered in build.gradle. Its methods name types of
+    // iText, so a caller compiles against it: api
+    pdfApi libs.itextpdf
 
     testImplementation libs.awt.extensions
     testImplementation libs.silly.io
