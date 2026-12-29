@@ -69,6 +69,7 @@ configurations {
 }
 
 // import gradle files
+apply from: "gradle/api-compatibility.gradle"
 apply from: "gradle/dependencies.gradle"
 apply from: "gradle/formatting.gradle"
 apply from: "gradle/packaging.gradle"
