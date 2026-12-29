@@ -30,6 +30,11 @@ import java.awt.event.WindowListener;
 
 import io.github.astrapi69.mvc.controller.AbstractGenericController;
 
+/**
+ * The class {@link LoginController} takes the username and the password from the {@link LoginPanel}
+ * over into the {@link LoginModel} when the login button is pressed; the cancel button ends the
+ * application
+ */
 public class LoginController extends AbstractGenericController<LoginModel, LoginView>
 	implements
 		WindowListener
@@ -39,6 +44,12 @@ public class LoginController extends AbstractGenericController<LoginModel, Login
 
 	private LoginPanel loginPanel;
 
+	/**
+	 * Instantiates a new {@link LoginController} that listens to the given dialog
+	 *
+	 * @param dialog
+	 *            the dialog
+	 */
 	public LoginController(final LoginDialog dialog)
 	{
 		super();
@@ -46,16 +57,31 @@ public class LoginController extends AbstractGenericController<LoginModel, Login
 		this.dialog.addWindowListener(this);
 	}
 
+	/**
+	 * Gets the model
+	 *
+	 * @return the model
+	 */
 	protected LoginModel getLoginModel()
 	{
 		return getModel();
 	}
 
+	/**
+	 * Gets the panel of the view
+	 *
+	 * @return the panel of the view
+	 */
 	protected LoginPanel getLoginPanel()
 	{
 		return getView().getComponent();
 	}
 
+	/**
+	 * Gets the view
+	 *
+	 * @return the view
+	 */
 	protected LoginView getLoginView()
 	{
 		return getView();

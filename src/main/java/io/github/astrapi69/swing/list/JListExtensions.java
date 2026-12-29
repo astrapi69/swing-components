@@ -41,9 +41,26 @@ import io.github.astrapi69.component.model.check.CheckableItem;
 import io.github.astrapi69.component.model.check.CheckableValue;
 import io.github.astrapi69.swing.renderer.tree.renderer.list.CheckBoxListRenderer;
 
+/**
+ * The class {@link JListExtensions} provides factory methods for lists with checkable items
+ */
 public class JListExtensions
 {
 
+	/**
+	 * Instantiates a new {@link JListExtensions}
+	 */
+	public JListExtensions()
+	{
+	}
+
+	/**
+	 * Creates a checkable item for each of the given texts
+	 *
+	 * @param strs
+	 *            the texts of the items
+	 * @return the new checkable items
+	 */
 	public static CheckableItem<CheckableValue>[] newCheckableItems(String[] strs)
 	{
 		int n = strs.length;
@@ -56,12 +73,27 @@ public class JListExtensions
 		return ListExtensions.toArray(itemList);
 	}
 
+	/**
+	 * Creates a list with a checkable item for each of the given texts
+	 *
+	 * @param strs
+	 *            the texts of the items, at least two
+	 * @return the new {@link JList}
+	 */
 	public static JList<CheckableItem<CheckableValue>> newJList(String[] strs)
 	{
 		CheckableItem<CheckableValue>[] checkableItems = newCheckableItems(strs);
 		return newJList(checkableItems);
 	}
 
+	/**
+	 * Creates a list of the given items; a click on an item changes its selection, and the second
+	 * item gets an icon
+	 *
+	 * @param checkableItems
+	 *            the items, at least two
+	 * @return the new {@link JList}
+	 */
 	public static JList<CheckableItem<CheckableValue>> newJList(
 		CheckableItem<CheckableValue>[] checkableItems)
 	{

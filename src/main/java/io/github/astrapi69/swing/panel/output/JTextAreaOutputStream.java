@@ -27,16 +27,33 @@ package io.github.astrapi69.swing.panel.output;
 import javax.swing.JComponent;
 import javax.swing.JTextArea;
 
+/**
+ * The class {@link JTextAreaOutputStream} writes to a {@link JTextArea}
+ */
 public class JTextAreaOutputStream extends AbstractComponentOutputStream<JTextArea>
 {
 
 	private final StringBuilder sb = new StringBuilder();
 
+	/**
+	 * Instantiates a new {@link JTextAreaOutputStream} that keeps at most 100 lines
+	 *
+	 * @param component
+	 *            the text area to write to
+	 */
 	public JTextAreaOutputStream(JTextArea component)
 	{
 		super(component);
 	}
 
+	/**
+	 * Instantiates a new {@link JTextAreaOutputStream}
+	 *
+	 * @param component
+	 *            the text area to write to
+	 * @param maxLines
+	 *            the maximum number of lines to keep, at least 1
+	 */
 	public JTextAreaOutputStream(JTextArea component, int maxLines)
 	{
 		super(component, maxLines);
@@ -49,6 +66,12 @@ public class JTextAreaOutputStream extends AbstractComponentOutputStream<JTextAr
 		redrawTextOf(swingComponent);
 	}
 
+	/**
+	 * Sets the whole text written so far to the given component
+	 *
+	 * @param swingComponent
+	 *            the text area
+	 */
 	protected void redrawTextOf(JComponent swingComponent)
 	{
 		((JTextArea)swingComponent).setText(sb.toString());

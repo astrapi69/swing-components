@@ -35,20 +35,82 @@ import javax.swing.LayoutStyle;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * The class {@link LoginPanel} asks for a username and a password
+ */
 @Getter
 @Setter
 public class LoginPanel extends JPanel
 {
 
 	private static final long serialVersionUID = -1773660900716220066L;
+
+	/**
+	 * The cancel button
+	 *
+	 * @param btnCancel
+	 *            the cancel button
+	 * @return the cancel button
+	 */
 	private JButton btnCancel;
+
+	/**
+	 * The login button
+	 *
+	 * @param btnLogin
+	 *            the login button
+	 * @return the login button
+	 */
 	private JButton btnLogin;
+
+	/**
+	 * The label of the password field
+	 *
+	 * @param lblPassword
+	 *            the label of the password field
+	 * @return the label of the password field
+	 */
 	private JLabel lblPassword;
+
+	/**
+	 * The label of the username field
+	 *
+	 * @param lblUsername
+	 *            the label of the username field
+	 * @return the label of the username field
+	 */
 	private JLabel lblUsername;
+
+	/**
+	 * The read-only text field for messages to the user
+	 *
+	 * @param txtInfo
+	 *            the read-only text field for messages to the user
+	 * @return the read-only text field for messages to the user
+	 */
 	private JTextField txtInfo;
+
+	/**
+	 * The password field
+	 *
+	 * @param txtPassword
+	 *            the password field
+	 * @return the password field
+	 */
 	private JPasswordField txtPassword;
+
+	/**
+	 * The username field
+	 *
+	 * @param txtUsername
+	 *            the username field
+	 * @return the username field
+	 */
 	private JTextField txtUsername;
 
+	/**
+	 * Instantiates a new {@link LoginPanel}
+	 */
 	public LoginPanel()
 	{
 		initComponents();

@@ -26,33 +26,65 @@ package io.github.astrapi69.swing.panel.login;
 
 import java.io.Serializable;
 
+/**
+ * The class {@link LoginModelBean} holds the username and the password a user logs in with
+ */
 public class LoginModelBean implements Serializable
 {
 
-	/**
-	 * 
-	 */
+	/** The serialVersionUID. */
 	private static final long serialVersionUID = -1018790761657962672L;
 
+	/** The password. */
 	private String password;
 
+	/** The username. */
 	private String username;
 
+	/**
+	 * Instantiates a new {@link LoginModelBean} without any values
+	 */
+	public LoginModelBean()
+	{
+	}
+
+	/**
+	 * Gets the password
+	 *
+	 * @return the password
+	 */
 	public String getPassword()
 	{
 		return password;
 	}
 
+	/**
+	 * Sets the password
+	 *
+	 * @param password
+	 *            the password
+	 */
 	public void setPassword(final String password)
 	{
 		this.password = password;
 	}
 
+	/**
+	 * Gets the username
+	 *
+	 * @return the username
+	 */
 	public String getUsername()
 	{
 		return username;
 	}
 
+	/**
+	 * Sets the username
+	 *
+	 * @param username
+	 *            the username
+	 */
 	public void setUsername(final String username)
 	{
 		this.username = username;

@@ -8,14 +8,14 @@ task sourcesJar(type: Jar) {
 task javadocJar(type: Jar) {
     from javadoc
     archiveClassifier.set("javadoc")
-    javadoc {
-        failOnError = false
-    }
 }
 
+// A javadoc warning fails the build, as in the sibling libraries: -Werror turns each warning into an error, failOnError
+// lets that error fail the task, and check depends on javadoc, so that ./gradlew build and CI run it
 javadoc {
-    failOnError = false
-    if(JavaVersion.current().isJava9Compatible()) {
+    failOnError = true
+    options.addBooleanOption("Werror", true)
+    if (JavaVersion.current().isJava9Compatible()) {
         options.addBooleanOption("html5", true)
     }
     // The standard doclet writes its text in the locale of the javadoc JVM, so a build on a machine in German wrote
@@ -24,6 +24,8 @@ javadoc {
     options.locale = "en"
     options.jFlags("-Duser.language=en", "-Duser.country=US")
 }
+
+check.dependsOn javadoc
 
 publishing {
     publications {

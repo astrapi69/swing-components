@@ -45,41 +45,146 @@ public class KeyPadPanel extends Panel
 
 	/** The Constant serialVersionUID. */
 	private static final long serialVersionUID = -1L;
+
+	/**
+	 * The button for the digit 0
+	 *
+	 * @return the button for the digit 0
+	 */
 	@Getter
 	private Button button0;
+
+	/**
+	 * The button for the digit 1
+	 *
+	 * @return the button for the digit 1
+	 */
 	@Getter
 	private Button button1;
+
+	/**
+	 * The button for the digit 2
+	 *
+	 * @return the button for the digit 2
+	 */
 	@Getter
 	private Button button2;
+
+	/**
+	 * The button for the digit 3
+	 *
+	 * @return the button for the digit 3
+	 */
 	@Getter
 	private Button button3;
+
+	/**
+	 * The button for the digit 4
+	 *
+	 * @return the button for the digit 4
+	 */
 	@Getter
 	private Button button4;
+
+	/**
+	 * The button for the digit 5
+	 *
+	 * @return the button for the digit 5
+	 */
 	@Getter
 	private Button button5;
+
+	/**
+	 * The button for the digit 6
+	 *
+	 * @return the button for the digit 6
+	 */
 	@Getter
 	private Button button6;
+
+	/**
+	 * The button for the digit 7
+	 *
+	 * @return the button for the digit 7
+	 */
 	@Getter
 	private Button button7;
+
+	/**
+	 * The button for the digit 8
+	 *
+	 * @return the button for the digit 8
+	 */
 	@Getter
 	private Button button8;
+
+	/**
+	 * The button for the digit 9
+	 *
+	 * @return the button for the digit 9
+	 */
 	@Getter
 	private Button button9;
+
+	/**
+	 * The cancel button, labelled "A"
+	 *
+	 * @return the cancel button, labelled "A"
+	 */
 	@Getter
 	private Button buttonCancel;
+
+	/**
+	 * The enter button, labelled "E"
+	 *
+	 * @return the enter button, labelled "E"
+	 */
 	@Getter
 	private Button buttonEnter;
+
+	/**
+	 * The minus button
+	 *
+	 * @return the minus button
+	 */
 	@Getter
 	private Button buttonMinus;
+
+	/**
+	 * The plus button
+	 *
+	 * @return the plus button
+	 */
 	@Getter
 	private Button buttonPlus;
+
+	/**
+	 * The button that reverses an entry, labelled "ST"
+	 *
+	 * @return the button that reverses an entry, labelled "ST"
+	 */
 	@Getter
 	private Button buttonStorno;
+
+	/**
+	 * The table button, labelled "T"
+	 *
+	 * @return the table button, labelled "T"
+	 */
 	@Getter
 	private Button buttonTable;
+
+	/**
+	 * The read-only text area that shows the entered digits
+	 *
+	 * @return the read-only text area that shows the entered digits
+	 */
 	@Getter
 	private TextArea textAreaDisplay;
 
+	/**
+	 * Instantiates a new {@link KeyPadPanel} with its display and its buttons
+	 */
 	public KeyPadPanel()
 	{
 		initialize();

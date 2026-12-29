@@ -26,10 +26,23 @@ package io.github.astrapi69.swing.panel.keypad;
 
 import io.github.astrapi69.model.GenericModel;
 
+/**
+ * The class {@link KeypadModel} is the model of the keypad
+ *
+ * @param <T>
+ *            the generic type of the model object
+ */
 public class KeypadModel<T> extends GenericModel<T>
 {
 
 	private static final long serialVersionUID = 1828404750933192250L;
+
+	/**
+	 * Instantiates a new {@link KeypadModel}
+	 */
+	public KeypadModel()
+	{
+	}
 
 
 }

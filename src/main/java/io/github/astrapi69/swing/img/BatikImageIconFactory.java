@@ -51,6 +51,13 @@ public class BatikImageIconFactory
 {
 
 	/**
+	 * Instantiates a new {@link BatikImageIconFactory}
+	 */
+	public BatikImageIconFactory()
+	{
+	}
+
+	/**
 	 * Factory method for create a new {@link ImageIcon}
 	 *
 	 * @param imagePath

@@ -29,21 +29,57 @@ import io.github.astrapi69.model.api.IModel;
 import io.github.astrapi69.swing.base.BasePanel;
 import lombok.Getter;
 
+/**
+ * The class {@link PasswordPanel} asks for a password and its repetition
+ */
 @Getter
 public class PasswordPanel extends BasePanel<PasswordBean>
 {
 
 	private static final long serialVersionUID = 1L;
+
+	/**
+	 * The label of the password field
+	 *
+	 * @return the label of the password field
+	 */
 	private javax.swing.JLabel lblPassword;
+
+	/**
+	 * The label of the field for the repeated password
+	 *
+	 * @return the label of the field for the repeated password
+	 */
 	private javax.swing.JLabel lblRepeatPassword;
+
+	/**
+	 * The password field
+	 *
+	 * @return the password field
+	 */
 	private javax.swing.JPasswordField txtPassword;
+
+	/**
+	 * The field for the repeated password
+	 *
+	 * @return the field for the repeated password
+	 */
 	private javax.swing.JPasswordField txtRepeatPassword;
 
+	/**
+	 * Instantiates a new {@link PasswordPanel} with an empty {@link PasswordBean}
+	 */
 	public PasswordPanel()
 	{
 		this(BaseModel.of(PasswordBean.builder().build()));
 	}
 
+	/**
+	 * Instantiates a new {@link PasswordPanel} with the given model
+	 *
+	 * @param model
+	 *            the model
+	 */
 	public PasswordPanel(final IModel<PasswordBean> model)
 	{
 		super(model);
