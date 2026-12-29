@@ -29,10 +29,42 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of("$projectSourceCompatibility")
     }
-    // what only some consumers need: 'pdf' brings iText for ImageToPdfExtensions (#54). It stands before the
-    // dependencies, since they use its configurations
-    registerFeature('pdf') {
-        usingSourceSet(sourceSets.main)
+}
+
+/**
+ * What only some consumers need: the feature 'pdf' brings iText for ImageToPdfExtensions (#54). The class stays in the
+ * one jar of this library, so the two variants a consumer asks for by the capability swing-components-pdf are written
+ * out here: java.registerFeature on the main source set is deprecated, and Gradle 10 refuses it. The block stands
+ * before the dependencies, since they use pdfApi.
+ */
+configurations {
+    pdfApi {
+        canBeConsumed = false
+        canBeResolved = false
+    }
+    compileClasspath.extendsFrom(pdfApi)
+    testCompileClasspath.extendsFrom(pdfApi)
+    runtimeClasspath.extendsFrom(pdfApi)
+    testRuntimeClasspath.extendsFrom(pdfApi)
+}
+[pdfApiElements: [Usage.JAVA_API, 'compile'], pdfRuntimeElements: [Usage.JAVA_RUNTIME, 'runtime']].each { variantName, kind ->
+    def variant = configurations.create(variantName) {
+        canBeConsumed = true
+        canBeResolved = false
+        extendsFrom(configurations.pdfApi)
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, kind[0]))
+            attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+            attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements, LibraryElements.JAR))
+            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+            attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, Integer.parseInt(projectSourceCompatibility))
+        }
+        outgoing.capability("${group}:${rootProject.name}-pdf:${version}")
+        outgoing.artifact(tasks.named('jar'))
+    }
+    components.java.addVariantsFromConfiguration(variant) {
+        mapToMavenScope(kind[1])
+        mapToOptional()
     }
 }
 
