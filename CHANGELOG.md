@@ -6,8 +6,13 @@ Version 10.1-SNAPSHOT
 
 CHANGED:
 
+- iText 5, which is under the AGPL-3, is an optional dependency (#54). Only `ImageToPdfExtensions` needs it: who uses
+  that class asks for the feature `pdf` (capability `io.github.astrapi69:swing-components-pdf`) or declares
+  `com.itextpdf:itextpdf` themselves, as the README shows. A caller of that class had to declare iText already, since
+  its methods name types of iText and the dependency was for the runtime only
 - `ImageToPdfExtensions.createPdf` writes a pdf with one page for every image. It never opened the document, so it
-  failed with "The document is not open yet" for every list with an image in it. An empty list is refused with an `IllegalArgumentException` that says why
+  failed with "The document is not open yet" for every list with an image in it. An empty list is refused with an
+  `IllegalArgumentException` that says why
 
 Version 10
 -------------

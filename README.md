@@ -55,6 +55,22 @@ and then add the dependency to the dependencies area
     implementation("io.github.astrapi69:swing-components:$swingComponentsVersion")
 ```
 
+### iText is optional
+
+Since version 10.1 the library no longer brings iText 5 (`com.itextpdf:itextpdf`), which is under the AGPL-3 or a
+commercial license of its vendor. Only the class `ImageToPdfExtensions` needs it. Who uses that class asks for the
+feature `pdf` in addition to the dependency above, and accepts the license of iText with it:
+
+```
+    implementation("io.github.astrapi69:swing-components:$swingComponentsVersion") {
+        capabilities {
+            requireCapability("io.github.astrapi69:swing-components-pdf")
+        }
+    }
+```
+
+With Maven, add `com.itextpdf:itextpdf` in version 5 to your own dependencies.
+
 ## Maven dependency
 
 The library is on Maven Central. Check out [Maven Central](https://central.sonatype.com/artifact/io.github.astrapi69/swing-components) for the latest release.
