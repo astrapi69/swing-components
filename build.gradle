@@ -48,6 +48,9 @@ apply from: "gradle/version-catalog-update.gradle"
 
 tasks.withType(JavaCompile).configureEach { javaCompiler ->
     options.encoding = "UTF-8"
+    // --release compiles against the API of that feature release and not of the JDK that happens to build, so the
+    // classes do not depend on its patch level
+    options.release = Integer.parseInt(projectSourceCompatibility)
     // uncomment the next line for build with compiler argument -Xlint:deprecation
     // options.compilerArgs << "-Xlint:deprecation"
     // uncomment the next line for build with compiler argument -Xlint:unchecked

@@ -1,5 +1,8 @@
-import java.text.SimpleDateFormat
-
+// The manifest names what was built and with which tools, and nothing that changes between two builds of the
+// same commit: no build time, no operating system, no JDK patch level. Those made the jar impossible to rebuild bit
+// for bit from its tag (as astrapi69/file-worker#97). Which JDK builds a release is named in .sdkmanrc,
+// where it can be checked; the manifest keeps the feature release as Build-Jdk-Spec, the attribute Maven writes
+// for the same reason.
 jar {
     manifest {
         attributes(
@@ -10,8 +13,15 @@ jar {
                 "Implementation-Vendor" : "$projectLeaderName",
                 "Created-By"            : "Gradle ${gradle.gradleVersion}",
                 "Built-By"              : "$projectLeaderName",
-                "Build-Timestamp"       : new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ").format(new Date()),
-                "Build-Jdk"             : "${System.properties['java.version']} (${System.properties['java.vendor']} ${System.properties['java.vm.version']})",
-                "Build-OS"              : "${System.properties['os.name']} ${System.properties['os.arch']} ${System.properties['os.version']}")
+                "Build-Jdk-Spec"        : projectSourceCompatibility
+        )
     }
+}
+
+// Every archive has fixed entry times and a fixed entry order, so that it depends on the files alone. Gradle 9
+// does this by default; it is stated here so that the build does not depend on that default (as
+// astrapi69/file-worker#97).
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
 }

@@ -24,7 +24,7 @@ jobs:
     - name: Setup Java
       uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
       with:
-        java-version: '25'
+        java-version-file: '.sdkmanrc'
         distribution: 'temurin'
     - name: Setup Gradle
       # v5.0.2, not v6: from v6 the action bundles a proprietary caching component (the maintainer's decision F2, 2026-11-20).
