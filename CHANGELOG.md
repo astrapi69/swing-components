@@ -13,6 +13,9 @@ CHANGED:
 - `ImageToPdfExtensions.createPdf` writes a pdf with one page for every image. It never opened the document, so it
   failed with "The document is not open yet" for every list with an image in it. An empty list is refused with an
   `IllegalArgumentException` that says why
+- dependencies raised: swing-base-components 5.2.1 -> 5.3.1, swing-model-components 1.2 -> 1.4, swing-renderer
+  3.2 -> 3.3, commons-lang3 3.21.0 -> 3.22.0, miglayout-swing 11.5.2 -> 11.5.3, the optional itextpdf
+  5.5.13.6 -> 5.5.13.7, and for the tests zip4j 2.11.6 -> 2.12.0. silly-bean stays at 3.0: 4.0 is a major release
 
 Version 10
 -------------
