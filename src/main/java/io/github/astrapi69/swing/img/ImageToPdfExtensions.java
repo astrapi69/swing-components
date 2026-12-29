@@ -51,7 +51,8 @@ public class ImageToPdfExtensions
 {
 
 	/**
-	 * Creates from the given Collection of images an pdf file.
+	 * Creates from the given Collection of images an pdf file, with one page for every image that
+	 * is as large as the image.
 	 *
 	 * @param result
 	 *            the output stream from the pdf file where the images shell be written.
@@ -61,10 +62,16 @@ public class ImageToPdfExtensions
 	 *             is thrown if an error occurs when trying to get an instance of {@link PdfWriter}.
 	 * @throws IOException
 	 *             Signals that an I/O exception has occurred.
+	 * @throws IllegalArgumentException
+	 *             is thrown if the list is empty, since a pdf has at least one page
 	 */
 	public static void createPdf(final OutputStream result, final List<BufferedImage> images)
 		throws DocumentException, IOException
 	{
+		if (images.isEmpty())
+		{
+			throw new IllegalArgumentException("a pdf needs at least one image, the list is empty");
+		}
 		final Document document = new Document();
 		PdfWriter.getInstance(document, result);
 		for (final BufferedImage image : images)
@@ -73,7 +80,15 @@ public class ImageToPdfExtensions
 			ImageIO.write(image, "png", baos);
 			final Image img = Image.getInstance(baos.toByteArray());
 			document.setPageSize(img);
-			document.newPage();
+			// the first page comes with the opening and takes the size set before it
+			if (document.isOpen())
+			{
+				document.newPage();
+			}
+			else
+			{
+				document.open();
+			}
 			img.setAbsolutePosition(0, 0);
 			document.add(img);
 		}

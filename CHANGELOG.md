@@ -1,6 +1,14 @@
 ## Change log
 ----------------------
 
+Version 10.1-SNAPSHOT
+-------------
+
+CHANGED:
+
+- `ImageToPdfExtensions.createPdf` writes a pdf with one page for every image. It never opened the document, so it
+  failed with "The document is not open yet" for every list with an image in it. An empty list is refused with an `IllegalArgumentException` that says why
+
 Version 10
 -------------
 
