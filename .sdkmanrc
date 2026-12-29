@@ -1,3 +1,5 @@
-# The JDK this repository builds with, the one the rest of the chain is gated on (#40). `sdk env` sets the
-# shell to it.
-java=25.0.4-tem
+# The JDK this repository builds and releases with: `sdk env` sets the shell to it, and every workflow reads it
+# (java-version-file). javac's --release keeps the class files independent of the patch level, but the javadoc tool is
+# not, so a release is rebuilt bit for bit only on the same JDK. A later patch release is taken on deliberately, in a
+# pull request of its own.
+java=25.0.5.0+8-tem
