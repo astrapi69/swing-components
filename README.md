@@ -15,18 +15,6 @@ Several swing components and utilities
 
 - Buffered images to pdf file
 
-<!--Place this tag in your head or just before your close body tag.
-<script async defer src="https://buttons.github.io/buttons.js"></script>
-Place this tag where you want the button to render.
-Peace!-->
-
-> Please support this project by simply putting a Github
-> <a class="github-button" href="https://github.com/lightblueseas/swing-components" data-icon="octicon-star" aria-label="Star lightblueseas/swing-components on GitHub">Star ⭐</a>
->
-> Share this library with friends on Twitter and everywhere else you can
->
-> If you love this project [![donation](https://img.shields.io/badge/donate-❤-ff2244.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=GVBTWLRAZ7HB8)
-
 ## License
 
 The source code comes under the liberal MIT License, making swing-components great for all types of applications.
@@ -107,20 +95,40 @@ Release version numbers will be incremented in the following format:
 
 For detailed information on versioning you can visit the [wiki page](https://github.com/lightblueseas/mvn-parent-projects/wiki/Semantic-Versioning).
 
+## Releasing
+
+What a release consists of, in the order it is run:
+
+1. **One pull request** with the CHANGELOG entry and `projectVersion` without `-SNAPSHOT`, the build green on it.
+   The build compares the public API with the last release, which `apiBaselineVersion` in `gradle.properties` names.
+2. **The release gate** on the head of that pull request: the family's `library-gate.yml` in
+   [astrapi69/astrapi69](https://github.com/astrapi69/astrapi69), started by `workflow_dispatch`, with
+   every consumer of the family that builds on the Java version of the release, each built and tested against the
+   candidate.
+3. **Tag the merge commit** `RELEASE-X.Y` and push the tag. `./gradlew tagRelease` refuses a `-SNAPSHOT` version.
+   `publish.yml` uploads to the Central Portal, where the maintainer releases the deployment. A pushed tag is never
+   moved or deleted; a failed run is fixed on the branch and run again.
+4. **Verify on Central**: the pom, the jar and their `.asc`, and `gpg --verify` reporting the signing subkey.
+5. **`master` follows the release**: a fast-forward onto the tag where `master` is an ancestor,
+   `git push origin "RELEASE-X.Y^{}:master"`, else a merge of the tag; never a force push.
+6. **GitHub release** from the CHANGELOG entry, published after the verification.
+7. **Open the next cycle**: `projectVersion` to the next `-SNAPSHOT`, `apiBaselineVersion` to the release, and an
+   empty CHANGELOG heading.
+
 ## Want to Help and improve it? ###
 
 The source code for swing-components are on GitHub. Please feel free to fork and send pull requests!
 
-Create your own fork of [lightblueseas/swing-components/fork](https://github.com/lightblueseas/swing-components/fork)
+Create your own fork of [astrapi69/swing-components/fork](https://github.com/astrapi69/swing-components/fork)
 
-To share your changes, [submit a pull request](https://github.com/lightblueseas/swing-components/pull/new/develop).
+To share your changes, [submit a pull request](https://github.com/astrapi69/swing-components/pull/new/develop).
 
 Don't forget to add new units tests on your changes.
 
 ## Contacting the Developers
 
 Do not hesitate to contact the swing-components developers with your questions, concerns, comments, bug reports, or feature requests.
-- Feature requests, questions and bug reports can be reported at the [issues page](https://github.com/lightblueseas/swing-components/issues).
+- Feature requests, questions and bug reports can be reported at the [issues page](https://github.com/astrapi69/swing-components/issues).
 
 ## Note
 
