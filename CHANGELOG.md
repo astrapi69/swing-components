@@ -4,6 +4,10 @@
 Version 10.2-SNAPSHOT
 -------------
 
+CHANGED:
+
+- update of dependency swing-renderer to new minor version 3.4
+
 Version 10.1
 -------------
 
