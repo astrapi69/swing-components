@@ -23,6 +23,9 @@ javadoc {
     // astrapi69/file-worker#153)
     options.locale = "en"
     options.jFlags("-Duser.language=en", "-Duser.country=US")
+    // The JDK's javadoc puts 4 MB of web fonts into every -javadoc.jar, more than everything else in it. Central
+    // limits the bytes a namespace releases in a month; without the fonts a browser uses its own
+    options.addBooleanOption("-no-fonts", true)
 }
 
 check.dependsOn javadoc
