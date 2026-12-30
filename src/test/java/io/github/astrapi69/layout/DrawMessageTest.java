@@ -24,78 +24,71 @@
  */
 package io.github.astrapi69.layout;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Frame;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.util.stream.IntStream;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-
-import io.github.astrapi69.awt.window.adapter.DisposeWindow;
-
 
 /**
  * The unit test class for the class DrawMessage.
- * 
+ *
  * @version 1.0
  * @author Asterios Raptis
  */
 public class DrawMessageTest
 {
 
-	/** The dispose window. */
-	DisposeWindow disposeWindow = null;
+	private static final int WIDTH = 400;
 
-	/**
-	 * Sets up method will be invoked before every unit test method in this class.
-	 *
-	 * @throws Exception
-	 *             the exception
-	 */
-	@BeforeEach
-	protected void setUp() throws Exception
+	private static final int HEIGHT = 40;
+
+	private static long pixelsOf(final BufferedImage image, final Color color)
 	{
+		return IntStream.of(image.getRGB(0, 0, WIDTH, HEIGHT, null, 0, WIDTH))
+			.filter(pixel -> pixel == color.getRGB()).count();
+	}
+
+	private static BufferedImage paintedImageOf(final DrawMessage message)
+	{
+		BufferedImage image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_ARGB);
+		message.setSize(WIDTH, HEIGHT);
+		Graphics2D graphics = image.createGraphics();
+		message.paint(graphics);
+		graphics.dispose();
+		return image;
 	}
 
 	/**
-	 * Tear down method will be invoked after every unit test method in this class.
-	 *
-	 * @throws Exception
-	 *             the exception
-	 */
-	@AfterEach
-	protected void tearDown() throws Exception
-	{
-	}
-
-	/**
-	 * Test method for.
-	 *
-	 * {@link io.github.astrapi69.layout.DrawMessage#paint(java.awt.Graphics)} .
+	 * Test method for {@link DrawMessage#paint(java.awt.Graphics)}
 	 */
 	@Test
-	@Disabled
 	public void testPaintGraphics()
 	{
-		final Frame f = new Frame("DrawMessage 2D Text");
-		final Color color = new Color(0, 180, 0);
-		final DrawMessage message = new DrawMessage("Drawed Message with DrawMessage", color);
-		f.add("Center", message);
-		f.pack();
-		f.setSize(new Dimension(400, 80));
-		f.setVisible(true);
-		try
-		{
-			Thread.sleep(7000);
-		}
-		catch (final InterruptedException e1)
-		{
-			e1.printStackTrace();
-		}
-		f.setVisible(false);
-		f.dispose();
+		Color color = new Color(0, 180, 0);
+
+		BufferedImage image = paintedImageOf(
+			new DrawMessage("Drawed Message with DrawMessage", color));
+
+		assertTrue(pixelsOf(image, color) > 0);
+		assertEquals(0, pixelsOf(image, Color.BLACK));
+	}
+
+	/**
+	 * Test method for {@link DrawMessage#paint(java.awt.Graphics)} with a blank message
+	 */
+	@Test
+	public void testPaintGraphicsWithBlankMessage()
+	{
+		Color color = new Color(0, 180, 0);
+
+		BufferedImage image = paintedImageOf(new DrawMessage(" ", color));
+
+		assertEquals(0, pixelsOf(image, color));
 	}
 
 }
