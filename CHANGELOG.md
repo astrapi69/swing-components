@@ -6,6 +6,8 @@ Version 10.2-SNAPSHOT
 
 CHANGED:
 
+- `toString()` of `PasswordBean`, `ChangePasswordModelBean` and `NetworkSettingsModelBean`, and of their builders, leaves
+  out the passwords; it wrote them out, and such a text may end up in a log
 - update of dependency swing-renderer to new minor version 3.4
 - the javadoc jar holds no web fonts any more, which made it about 4 MB larger; the pages use the fonts of the system
 
