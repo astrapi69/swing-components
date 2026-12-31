@@ -31,9 +31,9 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -50,7 +50,7 @@ import io.github.astrapi69.swing.panel.network.NetworkSettingsModelBean;
 
 /**
  * The model classes are written out from what Lombok generated: these tests pin what the generated
- * members did
+ * members did, but for the texts, which leave out the passwords
  */
 class ModelBeansTest
 {
@@ -68,9 +68,23 @@ class ModelBeansTest
 	 *            the getter
 	 * @param given
 	 *            a value that is not the default
+	 * @param secret
+	 *            true if the value has to stay out of every text
 	 */
 	record Property<T> (String name, BiConsumer<T, Object> setter, Function<T, Object> getter,
-		Object given) {
+		Object given, boolean secret) {
+
+		Property(String name, BiConsumer<T, Object> setter, Function<T, Object> getter,
+			Object given)
+		{
+			this(name, setter, getter, given, false);
+		}
+
+		static <T> Property<T> secret(String name, BiConsumer<T, Object> setter,
+			Function<T, Object> getter)
+		{
+			return new Property<>(name, setter, getter, UUID.randomUUID().toString(), true);
+		}
 	}
 
 	/**
@@ -126,14 +140,14 @@ class ModelBeansTest
 			new Bean<>(NetworkSettingsModelBean::new,
 				() -> NetworkSettingsModelBean.builder().build(),
 				settings -> settings.toBuilder().build(),
-				"NetworkSettingsModelBean(host=null, password=null, port=null, proxy=null, "
+				"NetworkSettingsModelBean(host=null, port=null, proxy=null, "
 					+ "proxyAuthetication=null, rememberPassword=null, socks=null, username=null)",
 				List.of(
 					new Property<>("host", (settings, value) -> settings.setHost((String)value),
 						NetworkSettingsModelBean::getHost, "example.org"),
-					new Property<>("password",
+					Property.secret("password",
 						(settings, value) -> settings.setPassword((String)value),
-						NetworkSettingsModelBean::getPassword, "p"),
+						NetworkSettingsModelBean::getPassword),
 					new Property<>("port", (settings, value) -> settings.setPort((Integer)value),
 						NetworkSettingsModelBean::getPort, 8080),
 					new Property<>("proxy", (settings, value) -> settings.setProxy((Boolean)value),
@@ -151,29 +165,27 @@ class ModelBeansTest
 						NetworkSettingsModelBean::getUsername, "u"))),
 			new Bean<>(ChangePasswordModelBean::new,
 				() -> ChangePasswordModelBean.builder().build(), bean -> bean.toBuilder().build(),
-				"ChangePasswordModelBean(currentPassword=, newPassword=, repeatNewPassword=, "
-					+ "username=)",
+				"ChangePasswordModelBean(username=)",
 				List.of(
-					new Property<>("currentPassword",
+					Property.secret("currentPassword",
 						(bean, value) -> bean.setCurrentPassword((String)value),
-						ChangePasswordModelBean::getCurrentPassword, "a"),
-					new Property<>("newPassword",
+						ChangePasswordModelBean::getCurrentPassword),
+					Property.secret("newPassword",
 						(bean, value) -> bean.setNewPassword((String)value),
-						ChangePasswordModelBean::getNewPassword, "b"),
-					new Property<>("repeatNewPassword",
+						ChangePasswordModelBean::getNewPassword),
+					Property.secret("repeatNewPassword",
 						(bean, value) -> bean.setRepeatNewPassword((String)value),
-						ChangePasswordModelBean::getRepeatNewPassword, "c"),
+						ChangePasswordModelBean::getRepeatNewPassword),
 					new Property<>("username", (bean, value) -> bean.setUsername((String)value),
 						ChangePasswordModelBean::getUsername, "d"))),
 			new Bean<>(PasswordBean::new, () -> PasswordBean.builder().build(),
-				bean -> bean.toBuilder().build(),
-				"PasswordBean(password=null, repeatPassword=null)",
+				bean -> bean.toBuilder().build(), "PasswordBean()",
 				List.of(
-					new Property<>("password", (bean, value) -> bean.setPassword((String)value),
-						PasswordBean::getPassword, "a"),
-					new Property<>("repeatPassword",
+					Property.secret("password", (bean, value) -> bean.setPassword((String)value),
+						PasswordBean::getPassword),
+					Property.secret("repeatPassword",
 						(bean, value) -> bean.setRepeatPassword((String)value),
-						PasswordBean::getRepeatPassword, "b"))));
+						PasswordBean::getRepeatPassword))));
 	}
 
 	@ParameterizedTest(name = "{0}")
@@ -202,7 +214,7 @@ class ModelBeansTest
 				() -> assertNotEquals(bean.empty().get().hashCode(), changed.hashCode()),
 				() -> assertEquals(changed, copy),
 				() -> assertEquals(changed.hashCode(), copy.hashCode()),
-				() -> assertTrue(
+				() -> assertEquals(!property.secret(),
 					changed.toString().contains(property.name() + "=" + property.given()),
 					changed.toString()));
 		}
@@ -219,15 +231,39 @@ class ModelBeansTest
 
 	@ParameterizedTest(name = "{0}")
 	@MethodSource("beans")
-	<T> void theTextOfTheBuilderNamesEveryProperty(Bean<T> bean)
+	<T> void theTextOfTheBuilderNamesEveryPropertyThatIsNoSecret(Bean<T> bean)
 		throws NoSuchMethodException, IllegalAccessException, InvocationTargetException
 	{
-		Method toBuilder = bean.empty().get().getClass().getMethod("toBuilder");
-		String text = toBuilder.invoke(bean.empty().get()).toString();
+		String text = textOfTheBuilder(bean.empty().get());
 		for (Property<T> property : bean.properties())
 		{
-			assertTrue(text.contains(property.name() + "="), text);
+			assertEquals(!property.secret(), text.contains(property.name() + "="), text);
 		}
+	}
+
+	/**
+	 * The value counts here, not the name of the property: a text that shows it under another name
+	 * is found, too
+	 */
+	@ParameterizedTest(name = "{0}")
+	@MethodSource("beans")
+	<T> void noTextShowsASecret(Bean<T> bean)
+		throws NoSuchMethodException, IllegalAccessException, InvocationTargetException
+	{
+		T filled = bean.empty().get();
+		bean.properties().forEach(property -> property.setter().accept(filled, property.given()));
+		String texts = filled + textOfTheBuilder(filled);
+		for (Property<T> property : bean.properties())
+		{
+			assertEquals(!property.secret(), texts.contains(property.given().toString()),
+				property.name() + " in " + texts);
+		}
+	}
+
+	private static String textOfTheBuilder(Object bean)
+		throws NoSuchMethodException, IllegalAccessException, InvocationTargetException
+	{
+		return bean.getClass().getMethod("toBuilder").invoke(bean).toString();
 	}
 
 	@Test

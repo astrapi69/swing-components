@@ -241,13 +241,13 @@ public class ChangePasswordModelBean implements Serializable
 
 	/**
 	 * {@inheritDoc}
+	 * <p>
+	 * The passwords stay out of the text, which may end up in a log
 	 */
 	@Override
 	public String toString()
 	{
-		return "ChangePasswordModelBean(currentPassword=" + this.getCurrentPassword()
-			+ ", newPassword=" + this.getNewPassword() + ", repeatNewPassword="
-			+ this.getRepeatNewPassword() + ", username=" + this.getUsername() + ")";
+		return "ChangePasswordModelBean(username=" + this.getUsername() + ")";
 	}
 
 	/**
@@ -341,14 +341,14 @@ public class ChangePasswordModelBean implements Serializable
 
 		/**
 		 * {@inheritDoc}
+		 * <p>
+		 * The passwords stay out of the text, which may end up in a log
 		 */
 		@Override
 		public String toString()
 		{
-			return "ChangePasswordModelBean.ChangePasswordModelBeanBuilder(currentPassword="
-				+ this.currentPassword + ", newPassword=" + this.newPassword
-				+ ", repeatNewPassword=" + this.repeatNewPassword + ", username=" + this.username
-				+ ")";
+			return "ChangePasswordModelBean.ChangePasswordModelBeanBuilder(username="
+				+ this.username + ")";
 		}
 	}
 }

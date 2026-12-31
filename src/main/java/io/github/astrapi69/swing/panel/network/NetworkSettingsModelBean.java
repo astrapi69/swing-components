@@ -355,15 +355,16 @@ public class NetworkSettingsModelBean implements Serializable
 
 	/**
 	 * {@inheritDoc}
+	 * <p>
+	 * The password stays out of the text, which may end up in a log
 	 */
 	@Override
 	public String toString()
 	{
-		return "NetworkSettingsModelBean(host=" + this.getHost() + ", password="
-			+ this.getPassword() + ", port=" + this.getPort() + ", proxy=" + this.getProxy()
-			+ ", proxyAuthetication=" + this.getProxyAuthetication() + ", rememberPassword="
-			+ this.getRememberPassword() + ", socks=" + this.getSocks() + ", username="
-			+ this.getUsername() + ")";
+		return "NetworkSettingsModelBean(host=" + this.getHost() + ", port=" + this.getPort()
+			+ ", proxy=" + this.getProxy() + ", proxyAuthetication=" + this.getProxyAuthetication()
+			+ ", rememberPassword=" + this.getRememberPassword() + ", socks=" + this.getSocks()
+			+ ", username=" + this.getUsername() + ")";
 	}
 
 	/**
@@ -521,15 +522,16 @@ public class NetworkSettingsModelBean implements Serializable
 
 		/**
 		 * {@inheritDoc}
+		 * <p>
+		 * The password stays out of the text, which may end up in a log
 		 */
 		@Override
 		public String toString()
 		{
 			return "NetworkSettingsModelBean.NetworkSettingsModelBeanBuilder(host=" + this.host
-				+ ", password=" + this.password + ", port=" + this.port + ", proxy=" + this.proxy
-				+ ", proxyAuthetication=" + this.proxyAuthetication + ", rememberPassword="
-				+ this.rememberPassword + ", socks=" + this.socks + ", username=" + this.username
-				+ ")";
+				+ ", port=" + this.port + ", proxy=" + this.proxy + ", proxyAuthetication="
+				+ this.proxyAuthetication + ", rememberPassword=" + this.rememberPassword
+				+ ", socks=" + this.socks + ", username=" + this.username + ")";
 		}
 	}
 }

@@ -178,12 +178,13 @@ public class PasswordBean implements Serializable
 
 	/**
 	 * {@inheritDoc}
+	 * <p>
+	 * The passwords stay out of the text, which may end up in a log
 	 */
 	@Override
 	public String toString()
 	{
-		return "PasswordBean(password=" + this.getPassword() + ", repeatPassword="
-			+ this.getRepeatPassword() + ")";
+		return "PasswordBean()";
 	}
 
 	/**
@@ -240,12 +241,13 @@ public class PasswordBean implements Serializable
 
 		/**
 		 * {@inheritDoc}
+		 * <p>
+		 * The passwords stay out of the text, which may end up in a log
 		 */
 		@Override
 		public String toString()
 		{
-			return "PasswordBean.PasswordBeanBuilder(password=" + this.password
-				+ ", repeatPassword=" + this.repeatPassword + ")";
+			return "PasswordBean.PasswordBeanBuilder()";
 		}
 	}
 }
