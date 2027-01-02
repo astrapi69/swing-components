@@ -31,7 +31,13 @@ jobs:
       # v5.0.2 lies in the range of GHSA-chpw-2mqm-95cc (fixed in 6.4.1), which affects only the two-workflow
       # download-and-submit setup; this workflow generates and submits in one job. Do not switch to download-and-submit.
       uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+    - name: Install Xvfb and what the display plugin needs
+      # io.github.astrapi69.own-display starts an Xvfb of the build's own and fluxbox on it, waits
+      # until wmctrl sees the window manager, and uses the display only when ss (iproute2) names
+      # that Xvfb as the listener on its socket; xdpyinfo is in x11-utils
+      run: sudo apt-get update && sudo apt-get install -y xvfb fluxbox wmctrl x11-utils iproute2
     - name: Execute Gradle build
+      # no xvfb-run: every test task gets its display from the plugin, as it does on a desktop
       run: ./gradlew build
     - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
       with:
