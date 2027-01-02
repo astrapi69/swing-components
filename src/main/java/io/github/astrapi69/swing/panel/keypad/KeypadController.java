@@ -25,6 +25,7 @@
 package io.github.astrapi69.swing.panel.keypad;
 
 import java.awt.event.ActionEvent;
+import java.util.List;
 
 import io.github.astrapi69.mvc.controller.AbstractGenericController;
 
@@ -65,6 +66,13 @@ public class KeypadController extends AbstractGenericController<KeypadModel<?>, 
 		return getView();
 	}
 
+	/**
+	 * Appends the digit of the pressed button to the display. A button without a digit does nothing
+	 * here
+	 *
+	 * @param actionEvent
+	 *            the event of the pressed button
+	 */
 	@Override
 	public void process(final ActionEvent actionEvent)
 	{
@@ -72,79 +80,13 @@ public class KeypadController extends AbstractGenericController<KeypadModel<?>, 
 		{
 			keyPadPanel = getKeyPadPanel();
 		}
-		if (actionEvent.getSource() == keyPadPanel.getButton1())
+		int digit = List.of(keyPadPanel.getButton0(), keyPadPanel.getButton1(),
+			keyPadPanel.getButton2(), keyPadPanel.getButton3(), keyPadPanel.getButton4(),
+			keyPadPanel.getButton5(), keyPadPanel.getButton6(), keyPadPanel.getButton7(),
+			keyPadPanel.getButton8(), keyPadPanel.getButton9()).indexOf(actionEvent.getSource());
+		if (0 <= digit)
 		{
-			keyPadPanel.getTextAreaDisplay().append("1");
-			System.out.println("1");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton2())
-		{
-			keyPadPanel.getTextAreaDisplay().append("2");
-			System.out.println("2");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton3())
-		{
-			keyPadPanel.getTextAreaDisplay().append("3");
-			System.out.println("3");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton4())
-		{
-			keyPadPanel.getTextAreaDisplay().append("4");
-			System.out.println("4");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton5())
-		{
-			keyPadPanel.getTextAreaDisplay().append("5");
-			System.out.println("5");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton6())
-		{
-			keyPadPanel.getTextAreaDisplay().append("6");
-			System.out.println("6");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton7())
-		{
-			keyPadPanel.getTextAreaDisplay().append("7");
-			System.out.println("7");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton8())
-		{
-			keyPadPanel.getTextAreaDisplay().append("8");
-			System.out.println("8");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton9())
-		{
-			keyPadPanel.getTextAreaDisplay().append("9");
-			System.out.println("9");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButton0())
-		{
-			keyPadPanel.getTextAreaDisplay().append("0");
-			System.out.println("0");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButtonTable())
-		{
-			System.out.println("Table");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButtonCancel())
-		{
-			System.out.println("Cancel");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButtonStorno())
-		{
-			System.out.println("Storno");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButtonEnter())
-		{
-			System.out.println("Enter");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButtonPlus())
-		{
-			System.out.println("plus");
-		}
-		else if (actionEvent.getSource() == keyPadPanel.getButtonMinus())
-		{
-			System.out.println("minus");
+			keyPadPanel.getTextAreaDisplay().append(String.valueOf(digit));
 		}
 	}
 
